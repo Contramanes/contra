@@ -71,11 +71,8 @@ h2{font-family:'Mrs Saint Delafield',cursive;font-weight:400;font-size:clamp(3.5
 .slide i{position:absolute;inset:0;background:#000;opacity:0}
 .now{text-align:center;height:3.4rem;font-style:italic;font-size:clamp(1.9rem,6vw,2.6rem);line-height:1.3;color:#eee;transition:opacity .16s,transform .16s}
 .now.sw{opacity:0;transform:translateY(8px)}
-.mplay{display:flex;justify-content:center;margin-top:1.1rem}
+.mplay{display:flex;align-items:center;justify-content:center;margin-top:1.1rem}
 .mplay .btn{font-family:inherit;font-weight:inherit;line-height:inherit;cursor:pointer;min-width:8.6rem;justify-content:center}
-#membed{margin-top:2rem;filter:grayscale(1) contrast(1.05)}
-#membed[hidden]{display:none}
-#membed iframe{display:block;border:0;width:100%}
 .nav{display:flex;justify-content:space-between;align-items:center;margin-top:2rem}
 .arrow{background:linear-gradient(135deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.2);color:#e6e6e6;width:56px;height:56px;border-radius:50%;font-size:1.3rem;cursor:pointer;transition:.35s;font-family:'Cormorant Garamond',serif;box-shadow:inset 0 1px 0 rgba(255,255,255,.15)}
 .arrow:hover{background:#f2f2f2;color:#000;transform:scale(1.08);box-shadow:0 0 30px rgba(255,255,255,.25)}
@@ -122,11 +119,10 @@ main,footer{overflow-x:clip;max-width:100vw}
 .feat.playing .eq i{opacity:.95;animation:eq var(--d) ease-in-out var(--o) infinite alternate}
 @keyframes eq{0%{transform:scaleY(.08)}35%{transform:scaleY(var(--a))}70%{transform:scaleY(.22)}100%{transform:scaleY(var(--b))}}
 .feat .btn{font-family:inherit;font-weight:inherit;line-height:inherit;cursor:pointer}
-.feat .more{display:inline-block;margin:0 0 0 1.4rem;color:#a9a9a9;font-style:italic;letter-spacing:.1em;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.25);line-height:1.5;transition:color .3s,border-color .3s}
-.feat .more:hover{color:#fff;border-color:#fff}
-.embed{grid-column:1/-1;filter:grayscale(1) contrast(1.05)}
-.embed[hidden]{display:none}
-.embed iframe{display:block;border:0;width:100%}
+.more{display:inline-block;margin:0 0 0 1.4rem;color:#a9a9a9;font-style:italic;letter-spacing:.1em;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.25);line-height:1.5;transition:color .3s,border-color .3s}
+.more:hover{color:#fff;border-color:#fff}
+.wait svg{animation:pulse .7s ease-in-out infinite alternate}
+@keyframes pulse{to{opacity:.25}}
 @media (max-width:640px){.feat{grid-template-columns:1fr;gap:2.2rem;text-align:center}.sleeve{width:min(260px,66vw);margin:0 auto}.tilt{transform:translateX(-7%) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}.feat.playing .cover{transform:translateX(-13%)}.feat.playing .disc{transform:translateX(34%)}.eq{justify-content:center}}
 /* blooming rose, driven by scroll */
 #bloom{max-width:none;padding:0;height:260vh;position:relative}
@@ -184,7 +180,6 @@ main,footer{overflow-x:clip;max-width:100vw}
 <div class="eq" id="eq" aria-hidden="true"></div>
 <button class="btn" id="fplay" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ficon" d="M6 3.5v17l14.5-8.5z"/></svg><span id="ftxt">play</span></button><a class="more" href="https://open.spotify.com/track/5BhBAhXuJlvp7rlKj6f3eq" target="_blank" rel="noopener">open in spotify</a>
 </div>
-<div class="embed" id="fembed" hidden><div id="fslot"></div></div>
 </div>
 </section>
 <section id="bloom" aria-hidden="true">
@@ -204,14 +199,13 @@ main,footer{overflow-x:clip;max-width:100vw}
 <h2>Music</h2>
 <div class="viewport" id="vp"><div class="track" id="track"></div></div>
 <div class="now" id="now" lang="ru" aria-live="polite"></div>
-<div class="mplay"><button class="btn" id="mplay" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="micon" d="M6 3.5v17l14.5-8.5z"/></svg><span id="mtxt">play</span></button></div>
+<div class="mplay"><button class="btn" id="mplay" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="micon" d="M6 3.5v17l14.5-8.5z"/></svg><span id="mtxt">play</span></button><a class="more" id="mlink" href="https://open.spotify.com/track/5BhBAhXuJlvp7rlKj6f3eq" target="_blank" rel="noopener">open in spotify</a></div>
 <div class="nav">
 <button class="arrow" id="prev" aria-label="Previous">&larr;</button>
 <span class="count" id="count"></span>
 <button class="arrow" id="next" aria-label="Next">&rarr;</button>
 </div>
 <div class="dots" id="dots"></div>
-<div id="membed" hidden><div id="mslot"></div></div>
 </section>
 <section class="reveal contact">
 <h2>Contact</h2>
@@ -224,20 +218,28 @@ main,footer{overflow-x:clip;max-width:100vw}
 <script>
 let delay=0;document.querySelectorAll('.split').forEach(p=>{const parts=p.textContent.split(/(?<=[.:,])\s+/);p.innerHTML='';parts.forEach(s=>{const sp=document.createElement('span');sp.className='line';sp.textContent=s+' ';sp.style.transitionDelay=(delay+=0.35)+'s';p.appendChild(sp)})});
 if(matchMedia('(hover:hover)').matches){document.querySelectorAll('.btn').forEach(b=>{b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();const dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2;b.style.transform='translate('+dx*.25+'px,'+dy*.35+'px)'});b.addEventListener('mouseleave',()=>{b.style.transform=''})})}
-/* one shared spotify api, only one player sounds at a time */
-const PLAY='M6 3.5v17l14.5-8.5z',PAUSE='M6 4h4v16H6zM14 4h4v16h-4z',players=[];let api=null;
-const spotify=()=>api||(api=new Promise((ok,no)=>{window.onSpotifyIframeApiReady=ok;const e=document.createElement('script');e.src='https://open.spotify.com/embed/iframe-api/v1';e.async=true;e.onerror=no;document.body.appendChild(e);setTimeout(no,7000)}));
-const solo=k=>players.forEach(o=>{if(o!==k)o.pause()});
-/* songs: [spotify track id, cover id, title] */
-const songs=[['5BhBAhXuJlvp7rlKj6f3eq','7d472bab857ed68c6a4f10a6','Дай нам шанс'],['1A54NzMWiTfamQg0p3hmEy','d5a3e3ea408a87be09d045d8','моя луна'],['6wfz71cvDFGBVQrcKrPJwK','eebcc02f5f185a83a59916e2','Я тебя ищу'],['4iWqglaKvynujbzNHAp0RG','c6473213ae7ab6e05a3997c4','Наша Времени'],['7IiK73acCbA4OLy5v7PQDQ','388be455df351784f17fc140','не оставляй меня'],['5WJqymvSL6t4b30v6oYDri','7cb48c9d2f5b16351d83eef6','Дай мне руку']];
+/* sound is played by the page itself. to use full songs: put mp3 files in a folder "audio" and write e.g. 'audio/song1.mp3' as the last entry of a song */
+const PLAY='M6 3.5v17l14.5-8.5z',PAUSE='M6 4h4v16H6zM14 4h4v16h-4z';
+const sound=(()=>{const box={},subs=[];let id='',st=0;const tell=(a,v)=>{id=a;st=v;window.storm=v===2;subs.forEach(f=>f())};
+const get=a=>{if(box[a])return box[a];const q=songs.find(e=>e[0]===a),u=new Audio();u.preload='auto';u.src=/^[0-9a-f]{40}$/.test(q[3])?'https://p.scdn.co/mp3-preview/'+q[3]+'.mp3':q[3];
+u.addEventListener('playing',()=>{if(id===a)tell(a,2)});u.addEventListener('waiting',()=>{if(id===a&&st)tell(a,1)});u.addEventListener('ended',()=>{u.currentTime=0;if(id===a)tell(a,0)});u.addEventListener('error',()=>{delete box[a];if(id===a&&st)tell(a,3)});return box[a]=u};
+return{load:a=>{get(a)},state:a=>a===id?st:0,sub:f=>subs.push(f),
+play(a){for(const o in box)if(o!==a)box[o].pause();const u=get(a);tell(a,1);const p=u.play();if(p)p.catch(e=>{if(id===a&&st===1&&e.name!=='AbortError')tell(a,3)})},
+stop(){if(box[id])box[id].pause();tell(id,0)}}})();
+const face=(v,b,t,ic)=>{const p=v===1||v===2;t.textContent=v===3?'try again':p?'pause':'play';ic.setAttribute('d',p?PAUSE:PLAY);b.classList.toggle('wait',v===1)};
+const near=(e,m,f)=>new IntersectionObserver((q,o)=>{if(q.some(a=>a.isIntersecting)){o.disconnect();f()}},{rootMargin:m+'px 0px'}).observe(e);
+const ready=f=>document.readyState==='complete'?f():addEventListener('load',f);
+/* songs: [spotify track id, cover id, title, sound] */
+const songs=[['5BhBAhXuJlvp7rlKj6f3eq','7d472bab857ed68c6a4f10a6','Дай нам шанс','dfa1db702fd3cf786a49205791cf0a67ac22df79'],['1A54NzMWiTfamQg0p3hmEy','d5a3e3ea408a87be09d045d8','моя луна','265b2a1da26da143de9b3f7333baf62f3910aaf5'],['6wfz71cvDFGBVQrcKrPJwK','eebcc02f5f185a83a59916e2','Я тебя ищу','0002a224aca088eb0ab1c4ac217f404ad1b39279'],['4iWqglaKvynujbzNHAp0RG','c6473213ae7ab6e05a3997c4','Наша Времени','c6b4cd182cf4e60a31304bc25660083f09c99cde'],['7IiK73acCbA4OLy5v7PQDQ','388be455df351784f17fc140','не оставляй меня','ea74b8ea3cdc111b373f0f7232bae79623346345'],['5WJqymvSL6t4b30v6oYDri','7cb48c9d2f5b16351d83eef6','Дай мне руку','795222e2b75a167f467fa6fc61d12dcb34c2f6cb']];
 (function(){const $=q=>document.getElementById(q),vp=$('vp'),t=$('track'),dots=$('dots'),count=$('count'),now=$('now'),btn=$('mplay'),txt=$('mtxt'),ico=$('micon'),n=songs.length,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let cp=0,goal=0,v=0,run=false,last=0,cur=-1,step=200,hold=null,moved=false,k=null,playing=-1,on=false,busy=false,tm;
+let cp=0,goal=0,v=0,run=false,last=0,cur=-1,step=200,hold=null,moved=false,warm=false,tm,pre;
 const cards=songs.map((q,j)=>{const e=document.createElement('div');e.className='slide';e.innerHTML='<img alt="'+q[2]+'" draggable="false"><i></i>';t.appendChild(e);const d=document.createElement('span');d.className='dot';d.onclick=()=>{let a=j-((goal%n)+n)%n;if(a>n/2)a-=n;if(a<-n/2)a+=n;to(goal+a)};dots.appendChild(d);return{e,s:e.lastChild,h:false}});
 const mod=a=>((a%n)+n)%n;
-function label(){const p=on&&playing===cur;txt.textContent=busy?'loading':p?'pause':'play';ico.setAttribute('d',p?PAUSE:PLAY)}
+function label(){if(cur<0)return;face(sound.state(songs[cur][0]),btn,txt,ico);$('mlink').href='https://open.spotify.com/track/'+songs[cur][0]}
+const prep=()=>{clearTimeout(pre);pre=setTimeout(()=>{if(warm){sound.load(songs[cur][0]);sound.load(songs[mod(cur+1)][0])}},200)};
 function draw(){const w=innerWidth<700;cards.forEach((c,j)=>{let o=mod(j-cp+n/2)-n/2;const a=Math.abs(o),hide=a>2.2;if(hide!==c.h){c.h=hide;c.e.style.visibility=hide?'hidden':'visible'}if(hide)return;const g=Math.sign(o)*Math.min(1,a);
 c.e.style.transform='perspective(1000px) translate3d('+(o*step).toFixed(2)+'px,0,'+(-Math.min(a,2.2)*(w?110:150)).toFixed(1)+'px) rotateY('+(-g*(w?24:32)).toFixed(2)+'deg)';c.e.style.zIndex=100-Math.round(a*20);c.s.style.opacity=Math.min(1,a<1?a*.55:.55+(a-1)*.42).toFixed(3)});
-const q=mod(Math.round(cp));if(q!==cur){cur=q;count.textContent=String(q+1).padStart(2,'0')+' / '+String(n).padStart(2,'0');[...dots.children].forEach((d,j)=>d.classList.toggle('on',j===q));now.classList.add('sw');clearTimeout(tm);tm=setTimeout(()=>{now.textContent=songs[cur][2];now.classList.remove('sw')},150);label()}}
+const q=mod(Math.round(cp));if(q!==cur){cur=q;count.textContent=String(q+1).padStart(2,'0')+' / '+String(n).padStart(2,'0');[...dots.children].forEach((d,j)=>d.classList.toggle('on',j===q));now.classList.add('sw');clearTimeout(tm);tm=setTimeout(()=>{now.textContent=songs[cur][2];now.classList.remove('sw')},150);label();prep()}}
 function tick(T){const dt=Math.min(.032,(T-last)/1000||.016);last=T;if(!hold){for(let q=0;q<4;q++){const h=dt/4;v+=((goal-cp)*190-v*26)*h;cp+=v*h}if(Math.abs(goal-cp)<.0006&&Math.abs(v)<.004){cp=goal=mod(goal);v=0;run=false;draw();return}}draw();requestAnimationFrame(tick)}
 const wake=()=>{if(!run){run=true;last=performance.now();requestAnimationFrame(tick)}};
 function to(a){goal=a;if(calm){cp=goal=mod(goal);draw()}else wake()}
@@ -249,12 +251,9 @@ vp.addEventListener('pointerup',drop);vp.addEventListener('pointercancel',drop);
 vp.addEventListener('click',e=>{if(moved)return;const b=vp.getBoundingClientRect(),o=(e.clientX-b.left-b.width/2)/cards[0].e.offsetWidth;if(o>.5)to(Math.round(goal)+1);else if(o<-.5)to(Math.round(goal)-1);else toggle()});
 $('prev').onclick=()=>to(Math.round(goal)-1);$('next').onclick=()=>to(Math.round(goal)+1);
 addEventListener('keydown',e=>{if(e.key==='ArrowLeft')to(Math.round(goal)-1);if(e.key==='ArrowRight')to(Math.round(goal)+1)});
-function plain(){k=null;const b=$('membed');b.innerHTML='<iframe src="https://open.spotify.com/embed/track/'+songs[playing][0]+'?theme=0" height="152" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Spotify player"></iframe>'}
-function toggle(){if(busy)return;const q=cur,uri='spotify:track:'+songs[q][0];$('membed').hidden=false;if(k){if(playing===q)k.togglePlay();else{playing=q;k.loadUri(uri);k.play();label()}return}
-if(playing>=0){playing=q;plain();return}playing=q;busy=true;label();
-spotify().then(A=>A.createController($('mslot'),{uri,width:'100%',height:152},c=>{k=c;players.push(c);busy=false;label();c.addListener('playback_update',e=>{const w=!e.data.isPaused;if(w&&!on)solo(c);if(w!==on){on=w;window.storm=on;label()}});c.addListener('ready',()=>c.play())})).catch(()=>{busy=false;plain();label()})}
-btn.onclick=toggle;addEventListener('resize',size);now.textContent=songs[0][2];size();
-new IntersectionObserver((e,o)=>{if(!e.some(q=>q.isIntersecting))return;o.disconnect();cards.forEach((c,j)=>{c.e.firstChild.src='https://i.scdn.co/image/ab67616d0000b273'+songs[j][1]})},{rootMargin:'700px 0px'}).observe(vp)})();
+function toggle(){const a=songs[cur][0],v=sound.state(a);v===1||v===2?sound.stop():sound.play(a)}
+sound.sub(label);btn.onclick=toggle;addEventListener('resize',size);now.textContent=songs[0][2];size();
+new IntersectionObserver((e,o)=>{if(!e.some(q=>q.isIntersecting))return;o.disconnect();cards.forEach((c,j)=>{c.e.firstChild.src='https://i.scdn.co/image/ab67616d0000b273'+songs[j][1]})},{rootMargin:'700px 0px'}).observe(vp);ready(()=>near(vp,1200,()=>{warm=true;prep()}))})();
 document.getElementById('yt').onclick=e=>{const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/99n8o4B7b8M?rel=0&modestbranding=1&playsinline=1&autoplay=1';f.title='CØNTRA – Music Video';f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';f.allowFullscreen=true;e.currentTarget.replaceWith(f)};
 new IntersectionObserver(e=>e.forEach(q=>q.target.classList.toggle('away',!q.isIntersecting))).observe(document.getElementById('nw'));
 const L=document.getElementById('light');addEventListener('mousemove',e=>{L.style.left=e.clientX+'px';L.style.top=e.clientY+'px'});
@@ -293,10 +292,8 @@ const io=new IntersectionObserver(e=>e.forEach(el=>{if(el.isIntersecting)el.targ
 </script>
 <script>['gesturestart','gesturechange','gestureend'].forEach(ev=>document.addEventListener(ev,e=>e.preventDefault(),{passive:false}));document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});let lt=0;document.addEventListener('touchend',e=>{const n=Date.now();if(n-lt<300&&!e.target.closest('a,button,iframe'))e.preventDefault();lt=n},{passive:false});</script>
 <script>(function(){const u='contraman3',d='gmail.com',m=u+'@'+d;const b=document.getElementById('mailbtn');b.href='mailto:'+m+'?subject='+encodeURIComponent('Collab / Booking – CØNTRA');document.getElementById('mailtxt').textContent=m})();
-(function(){const f=document.getElementById('feat'),b=document.getElementById('fplay'),t=document.getElementById('ftxt'),ic=document.getElementById('ficon'),box=document.getElementById('fembed'),id=f.dataset.id;let c=null,busy=false;
-const show=on=>{f.classList.toggle('playing',on);window.storm=on;t.textContent=on?'pause':'play';ic.setAttribute('d',on?'M6 4h4v16H6zM14 4h4v16h-4z':'M6 3.5v17l14.5-8.5z')};
-const plain=()=>{if(c||!busy)return;busy=false;b.style.display='none';box.innerHTML='<iframe src="https://open.spotify.com/embed/track/'+id+'?theme=0" height="152" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Spotify player"></iframe>'};
-b.onclick=()=>{if(c){c.togglePlay();return}if(busy)return;busy=true;box.hidden=false;t.textContent='loading';let was=false;
-spotify().then(A=>A.createController(document.getElementById('fslot'),{uri:'spotify:track:'+id,width:'100%',height:152},k=>{c=k;players.push(k);show(false);k.addListener('playback_update',e=>{const w=!e.data.isPaused;if(w&&!was)solo(k);if(w!==was){was=w;show(w)}});k.addListener('ready',()=>k.play())})).catch(plain)}})();</script>
+(function(){const $=q=>document.getElementById(q),f=$('feat'),b=$('fplay'),t=$('ftxt'),ic=$('ficon'),id=f.dataset.id;
+const on=v=>v===1||v===2;sound.sub(()=>{const v=sound.state(id);f.classList.toggle('playing',on(v));face(v,b,t,ic)});
+b.onclick=()=>on(sound.state(id))?sound.stop():sound.play(id);ready(()=>near(f,1500,()=>sound.load(id)))})();</script>
 </body>
 </html>

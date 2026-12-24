@@ -6,50 +6,99 @@
 <title>CØNTRA – Russian Rap Artist from Linz, Austria | Official Website</title>
 <meta name="description" content="CØNTRA (Contra) is an artist of Azerbaijani-Georgian heritage based in Linz, Austria. He writes and performs rap in Russian, blending classic boom bap with a raw underground atmosphere.">
 <meta property="og:title" content="CØNTRA – Official Website">
-<meta property="og:description" content="Russian rap · Boom bap · Late night. Based in Linz, Austria.">
-<meta property="og:type" content="profile">
+<meta property="og:description" content="Russian rap artist based in Linz, Austria.">
+<meta name="theme-color" content="#000000">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Bebas+Neue&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@200;300;400&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"MusicGroup","name":"CØNTRA","alternateName":"Contra","genre":["Russian rap","Boom bap","Hip hop"],"description":"CØNTRA is an artist of Azerbaijani-Georgian heritage based in Linz, Austria. He writes and performs rap in Russian, blending classic boom bap with a raw underground atmosphere.","location":{"@type":"Place","name":"Linz, Austria"},"sameAs":["https://open.spotify.com/artist/1gAFrrRgn7f2JCgN8zelrH","https://soundcloud.com/contra-197227293","https://www.instagram.com/prod.contra/"]}
 </script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#05060a;color:#e8e9ef;font-family:Inter,sans-serif;line-height:1.7}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
-.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem;background:radial-gradient(ellipse at 50% 35%,rgba(70,90,255,.22),transparent 60%),radial-gradient(ellipse at 80% 90%,rgba(255,60,140,.10),transparent 50%),linear-gradient(180deg,#05060a,#0a0f24 70%,#05060a)}
-h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(5rem,20vw,13rem);letter-spacing:.08em;line-height:1;text-shadow:0 0 40px rgba(110,130,255,.55)}
-.tag{margin-top:.5rem;letter-spacing:.35em;text-transform:uppercase;font-size:.8rem;color:#9aa3c7}
-.btns{margin-top:2.5rem;display:flex;gap:1rem;flex-wrap:wrap;justify-content:center}
-.btn{padding:.8rem 1.6rem;border:1px solid rgba(160,170,255,.35);border-radius:999px;color:#e8e9ef;text-decoration:none;letter-spacing:.15em;text-transform:uppercase;font-size:.75rem;transition:.25s}
-.btn:hover{background:rgba(110,130,255,.15);box-shadow:0 0 25px rgba(110,130,255,.4);transform:translateY(-2px)}
-section{max-width:900px;margin:0 auto;padding:6rem 1.5rem}
-h2{font-family:'Bebas Neue',sans-serif;font-size:2.6rem;letter-spacing:.1em;margin-bottom:1.5rem;color:#c9cffb}
-.about p{font-size:1.1rem;color:#c4c7d6;margin-bottom:1rem;font-weight:300}
-.card{border-radius:14px;overflow:hidden;transition:.3s;box-shadow:0 10px 40px rgba(0,0,0,.6)}
-.card:hover{transform:translateY(-6px);box-shadow:0 0 40px rgba(110,130,255,.35)}
-footer{text-align:center;padding:3rem 1rem;color:#5d6380;font-size:.8rem;letter-spacing:.2em}
+html{scroll-behavior:smooth}
+body{background:#000;color:#d9d9d9;font-family:Inter,sans-serif;font-weight:300;line-height:1.8;overflow-x:hidden}
+#rain{position:fixed;inset:0;z-index:0;pointer-events:none}
+.grain{position:fixed;inset:-50%;z-index:2;pointer-events:none;opacity:.09;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-5%,3%)}40%{transform:translate(4%,-4%)}60%{transform:translate(-3%,5%)}80%{transform:translate(5%,2%)}100%{transform:translate(0,0)}}
+.vignette{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at center,transparent 35%,rgba(0,0,0,.85) 100%)}
+main{position:relative;z-index:3}
+.hero{height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem}
+h1{font-family:Anton,sans-serif;font-weight:400;font-size:clamp(5rem,22vw,15rem);letter-spacing:.12em;color:#f2f2f2;line-height:1;animation:flicker 7s infinite,fadein 3s ease forwards;opacity:0;text-shadow:0 0 30px rgba(255,255,255,.12)}
+@keyframes fadein{to{opacity:1}}
+@keyframes flicker{0%,92%,100%{filter:none}93%{filter:blur(1px) brightness(.6)}94%{filter:none}96%{filter:blur(.5px) brightness(.8)}97%{filter:none}}
+.links{margin-top:3rem;display:flex;gap:1.2rem;flex-wrap:wrap;justify-content:center;opacity:0;animation:fadein 2s ease 1.5s forwards}
+.btn{position:relative;padding:.9rem 1.8rem;color:#e6e6e6;text-decoration:none;letter-spacing:.3em;text-transform:uppercase;font-size:.7rem;border:1px solid rgba(255,255,255,.25);overflow:hidden;transition:color .4s,border-color .4s}
+.btn:before{content:"";position:absolute;inset:0;background:#f2f2f2;transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.7,0,.3,1);z-index:-1}
+.btn:hover{color:#000;border-color:#f2f2f2}
+.btn:hover:before{transform:scaleX(1)}
+.scroll{position:absolute;bottom:2.5rem;left:50%;width:1px;height:60px;background:linear-gradient(#fff,transparent);opacity:.4;animation:drop 2.5s ease-in-out infinite}
+@keyframes drop{0%{transform:translate(-50%,-20px);opacity:0}50%{opacity:.5}100%{transform:translate(-50%,20px);opacity:0}}
+section{max-width:880px;margin:0 auto;padding:8rem 1.5rem}
+h2{font-family:Anton,sans-serif;font-weight:400;font-size:.8rem;letter-spacing:.6em;color:#777;margin-bottom:2.5rem;text-transform:uppercase}
+.about p{font-size:clamp(1.05rem,2.2vw,1.3rem);color:#bdbdbd;margin-bottom:1.4rem}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 1.6s ease,transform 1.6s ease}
+.reveal.on{opacity:1;transform:none}
+.slider{position:relative}
+.track{display:flex;transition:transform .8s cubic-bezier(.7,0,.3,1)}
+.slide{min-width:100%;padding:0 .2rem}
+.frame{border:1px solid rgba(255,255,255,.12);filter:grayscale(1) contrast(1.1);transition:filter .6s,transform .6s,box-shadow .6s}
+.frame:hover{transform:translateY(-6px);box-shadow:0 20px 60px rgba(255,255,255,.06)}
+.frame iframe{display:block;border:0;width:100%}
+.label{margin-top:1rem;font-size:.7rem;letter-spacing:.4em;text-transform:uppercase;color:#666}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:2rem}
+.arrow{background:none;border:1px solid rgba(255,255,255,.25);color:#e6e6e6;width:56px;height:56px;border-radius:50%;font-size:1.2rem;cursor:pointer;transition:.35s}
+.arrow:hover{background:#f2f2f2;color:#000;transform:scale(1.08)}
+.dots{display:flex;gap:.6rem}
+.dot{width:28px;height:1px;background:#444;transition:.4s}
+.dot.on{background:#f2f2f2;width:48px}
+footer{position:relative;z-index:3;text-align:center;padding:4rem 1rem;color:#444;font-size:.65rem;letter-spacing:.5em}
 </style>
 </head>
 <body>
+<canvas id="rain"></canvas>
+<div class="vignette"></div>
+<div class="grain"></div>
+<main>
 <header class="hero">
 <h1>CØNTRA</h1>
-<p class="tag">Russian Rap · Boom Bap · Late Night</p>
-<div class="btns">
+<nav class="links">
 <a class="btn" href="https://open.spotify.com/artist/1gAFrrRgn7f2JCgN8zelrH" target="_blank" rel="noopener">Spotify</a>
 <a class="btn" href="https://soundcloud.com/contra-197227293" target="_blank" rel="noopener">SoundCloud</a>
 <a class="btn" href="https://www.instagram.com/prod.contra/" target="_blank" rel="noopener">Instagram</a>
-</div>
+</nav>
+<div class="scroll"></div>
 </header>
-<section class="about">
+<section class="about reveal">
 <h2>About</h2>
 <p>CØNTRA is an artist of Azerbaijani-Georgian heritage based in Linz, Austria. He writes and performs rap in Russian, blending classic boom bap with a raw underground atmosphere.</p>
 <p>His music centers on love in all its forms: closeness, loss, and everything left unsaid. A restrained delivery, dense lyrics and a late-night mood make his tracks honest and distinctive.</p>
 </section>
-<section>
+<section class="reveal">
 <h2>Music</h2>
-<div class="card"><iframe style="border:0;display:block" src="https://open.spotify.com/embed/artist/1gAFrrRgn7f2JCgN8zelrH?theme=0" width="100%" height="452" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="CØNTRA on Spotify"></iframe></div>
+<div class="slider">
+<div style="overflow:hidden"><div class="track" id="track">
+<div class="slide"><div class="frame"><iframe src="https://open.spotify.com/embed/artist/1gAFrrRgn7f2JCgN8zelrH?theme=0" height="452" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="CØNTRA on Spotify"></iframe></div><p class="label">Spotify</p></div>
+<div class="slide"><div class="frame"><iframe src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/contra-197227293&color=%23ffffff&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&visual=true" height="452" allow="autoplay" loading="lazy" title="CØNTRA on SoundCloud"></iframe></div><p class="label">SoundCloud</p></div>
+</div></div>
+<div class="nav">
+<button class="arrow" id="prev" aria-label="Previous">&larr;</button>
+<div class="dots" id="dots"></div>
+<button class="arrow" id="next" aria-label="Next">&rarr;</button>
+</div>
+</div>
 </section>
-<footer>© CØNTRA · LINZ, AUSTRIA</footer>
+</main>
+<footer>CØNTRA · LINZ</footer>
+<script>
+const c=document.getElementById('rain'),x=c.getContext('2d');let W,H,drops=[];
+function size(){W=c.width=innerWidth;H=c.height=innerHeight;drops=Array.from({length:Math.floor(W/6)},()=>({x:Math.random()*W,y:Math.random()*H,l:10+Math.random()*25,s:4+Math.random()*8,o:.05+Math.random()*.2}))}
+size();addEventListener('resize',size);
+(function loop(){x.clearRect(0,0,W,H);for(const d of drops){x.strokeStyle='rgba(255,255,255,'+d.o+')';x.lineWidth=1;x.beginPath();x.moveTo(d.x,d.y);x.lineTo(d.x-1,d.y+d.l);x.stroke();d.y+=d.s;if(d.y>H){d.y=-d.l;d.x=Math.random()*W}}requestAnimationFrame(loop)})();
+const io=new IntersectionObserver(e=>e.forEach(i=>{if(i.isIntersecting)i.target.classList.add('on')}),{threshold:.15});document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const t=document.getElementById('track'),n=t.children.length,dots=document.getElementById('dots');let i=0;
+for(let k=0;k<n;k++){const d=document.createElement('span');d.className='dot';dots.appendChild(d)}
+function go(k){i=(k+n)%n;t.style.transform='translateX(-'+i*100+'%)';[...dots.children].forEach((d,j)=>d.classList.toggle('on',j===i))}
+document.getElementById('prev').onclick=()=>go(i-1);document.getElementById('next').onclick=()=>go(i+1);go(0);
+</script>
 </body>
 </html>

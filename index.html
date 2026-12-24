@@ -33,17 +33,17 @@ body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent;background
 .vignette{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at center,transparent 35%,rgba(0,0,0,.85) 100%)}
 main{position:relative;z-index:3}
 .hero{height:100vh;height:100svh;min-height:-webkit-fill-available;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem}
-h1{font-family:'Mrs Saint Delafield',cursive;font-weight:400;font-size:clamp(6rem,24vw,16rem);color:#ededed;line-height:1.1;opacity:0;animation:fadein 4s ease forwards,flicker 8s 4s infinite,sway 9s ease-in-out infinite;text-shadow:0 0 25px rgba(255,255,255,.15)}
+h1{font-family:'Mrs Saint Delafield',cursive;font-weight:400;font-size:clamp(6rem,24vw,16rem);color:#ededed;line-height:1.1;opacity:0;animation:fadein 1.6s ease forwards,flicker 8s 1.6s infinite,sway 9s ease-in-out infinite;text-shadow:0 0 25px rgba(255,255,255,.15)}
 @keyframes fadein{to{opacity:1}}
 @keyframes flicker{0%,90%,100%{filter:none}91%{filter:blur(1.5px) brightness(.5)}92%{filter:none}95%{filter:blur(.7px) brightness(.75)}96%{filter:none}}
 @keyframes sway{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 .links{margin-top:3.2rem;display:flex;gap:1.2rem;flex-wrap:wrap;justify-content:center}
-.mag{opacity:0;animation:rise 1.4s ease forwards}
-.mag:nth-child(1){animation-delay:2s}.mag:nth-child(2){animation-delay:2.3s}.mag:nth-child(3){animation-delay:2.6s}
+.mag{opacity:0;animation:rise .8s ease forwards}
+.mag:nth-child(1){animation-delay:.7s}.mag:nth-child(2){animation-delay:.85s}.mag:nth-child(3){animation-delay:1s}
 @keyframes rise{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}
-.btn{position:relative;display:inline-flex;align-items:center;gap:.7rem;padding:.85rem 1.7rem .85rem 1.3rem;color:#ececec;text-decoration:none;font-style:italic;letter-spacing:.18em;text-transform:lowercase;font-size:1.1rem;border-radius:999px;background:linear-gradient(135deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 8px 30px rgba(0,0,0,.6);overflow:hidden;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .5s,border-color .5s,background .5s,color .4s}
-.btn svg{width:18px;height:18px;fill:currentColor;flex:none;transition:transform .5s}
-.btn:after{content:"";position:absolute;top:0;left:-120%;width:60%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);transition:left .8s ease}
+.btn{position:relative;display:inline-flex;align-items:center;gap:.7rem;padding:.85rem 1.7rem .85rem 1.3rem;color:#ececec;text-decoration:none;font-style:italic;letter-spacing:.18em;text-transform:lowercase;font-size:1.1rem;border-radius:999px;background:linear-gradient(135deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 8px 30px rgba(0,0,0,.6);overflow:hidden;transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .25s,border-color .25s,background .25s,color .2s}
+.btn svg{width:18px;height:18px;fill:currentColor;flex:none;transition:transform .25s}
+.btn:after{content:"";position:absolute;top:0;left:-120%;width:60%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);transition:left .5s ease}
 .btn:hover{border-color:rgba(255,255,255,.6);background:linear-gradient(135deg,rgba(255,255,255,.95),rgba(200,200,200,.85));color:#000;box-shadow:0 0 35px rgba(255,255,255,.25),0 0 80px rgba(255,255,255,.08)}
 .btn:hover:after{left:140%}
 .btn:hover svg{transform:rotate(-12deg) scale(1.15)}

@@ -14,6 +14,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <meta name="theme-color" content="#000000">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mrs+Saint+Delafield&family=Cormorant+Garamond:ital,wght@0,300;1,300;1,400&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"MusicGroup","name":"CØNTRA","alternateName":"Contra","genre":["Russian rap","Boom bap","Hip hop"],"image":"https://i.scdn.co/image/ab6761610000e5ebc9a2183863b8e8def49b7a0a","description":"CØNTRA is an artist of Azerbaijani-Georgian heritage based in Linz, Austria. He writes and performs rap in Russian, blending classic boom bap with a raw underground atmosphere.","location":{"@type":"Place","name":"Linz, Austria"},"sameAs":["https://open.spotify.com/artist/1gAFrrRgn7f2JCgN8zelrH","https://soundcloud.com/contra-197227293","https://www.instagram.com/prod.contra/","https://www.youtube.com/channel/UCfhKjAvjvYZ7HV1qXgtQ-9g"]}
@@ -125,11 +126,19 @@ main,footer{overflow-x:clip;max-width:100vw}
 .embed iframe{display:block;border:0;width:100%}
 @media (max-width:640px){.feat{grid-template-columns:1fr;gap:2.2rem;text-align:center}.sleeve{width:min(260px,66vw);margin:0 auto}.tilt{transform:translateX(-7%) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}.feat.playing .cover{transform:translateX(-13%)}.feat.playing .disc{transform:translateX(34%)}.eq{justify-content:center}}
 /* blooming rose, driven by scroll */
-#bloom{max-width:none;padding:0;height:340vh;position:relative}
+#bloom{max-width:none;padding:0;height:260vh;position:relative}
 .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center}
 #rose{width:min(96vw,92svh);aspect-ratio:1;-webkit-mask:radial-gradient(circle at 50% 46%,#000 52%,transparent 71%);mask:radial-gradient(circle at 50% 46%,#000 52%,transparent 71%);transition:filter .5s}
 .flash #rose{filter:brightness(1.7) contrast(1.05);transition:filter .05s}
-.ph{position:absolute;left:0;right:0;bottom:13%;text-align:center;font-family:'Mrs Saint Delafield',cursive;font-size:clamp(3.6rem,13vw,7.5rem);line-height:1.2;color:#f1f1f1;opacity:0;text-shadow:0 0 18px #000,0 0 40px #000,0 0 30px rgba(255,255,255,.25);will-change:transform,opacity;pointer-events:none}
+.yt{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:#080808;cursor:pointer}
+.yt img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.15) brightness(.7);transition:filter .6s,transform 1.4s}
+.yt:hover img{filter:grayscale(1) contrast(1.15) brightness(.95);transform:scale(1.04)}
+.yt span{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.5);color:#fff;transition:.35s}
+.yt svg{width:28px;height:28px;fill:currentColor;margin-left:4px}
+.yt:hover span{background:#f2f2f2;color:#000;transform:scale(1.08)}
+.frame{height:354px;background:#0b0b0b center/cover}
+@media (hover:none){.btn{backdrop-filter:none;-webkit-backdrop-filter:none}}
+.away h1,.away+.links .mag{animation-play-state:paused}
 /* headings are written in, video opens like a shutter */
 .reveal h2{-webkit-clip-path:inset(-40% 100% -40% -10%);clip-path:inset(-40% 100% -40% -10%);transition:clip-path 1.9s .15s cubic-bezier(.5,.1,.2,1),-webkit-clip-path 1.9s .15s cubic-bezier(.5,.1,.2,1)}
 .reveal.on h2{-webkit-clip-path:inset(-40% -10% -40% -10%);clip-path:inset(-40% -10% -40% -10%)}
@@ -176,9 +185,9 @@ main,footer{overflow-x:clip;max-width:100vw}
 <div class="embed" id="fembed" hidden><div id="fslot"></div></div>
 </div>
 </section>
-<section id="bloom" aria-label="closeness, loss, everything left unsaid">
+<section id="bloom" aria-hidden="true">
 <div class="pin"><canvas id="rose" width="760" height="760" aria-hidden="true"></canvas>
-<div class="ph">closeness</div><div class="ph">loss</div><div class="ph">everything left unsaid</div></div>
+</div>
 </section>
 <section class="about reveal">
 <h2>About</h2>
@@ -187,7 +196,7 @@ main,footer{overflow-x:clip;max-width:100vw}
 </section>
 <section class="reveal">
 <h2>Video</h2>
-<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/99n8o4B7b8M?rel=0&modestbranding=1&playsinline=1" title="CØNTRA – Music Video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+<div class="video"><button class="yt" id="yt" type="button" aria-label="Play music video"><img src="https://i.ytimg.com/vi/99n8o4B7b8M/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17l14.5-8.5z"/></svg></span></button></div>
 </section>
 <section class="reveal">
 <h2>Music</h2>
@@ -211,14 +220,18 @@ main,footer{overflow-x:clip;max-width:100vw}
 let delay=0;document.querySelectorAll('.split').forEach(p=>{const parts=p.textContent.split(/(?<=[.:,])\s+/);p.innerHTML='';parts.forEach(s=>{const sp=document.createElement('span');sp.className='line';sp.textContent=s+' ';sp.style.transitionDelay=(delay+=0.35)+'s';p.appendChild(sp)})});
 if(matchMedia('(hover:hover)').matches){document.querySelectorAll('.btn').forEach(b=>{b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();const dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2;b.style.transform='translate('+dx*.25+'px,'+dy*.35+'px)'});b.addEventListener('mouseleave',()=>{b.style.transform=''})})}
 const ids=['5BhBAhXuJlvp7rlKj6f3eq','1A54NzMWiTfamQg0p3hmEy','6wfz71cvDFGBVQrcKrPJwK','4iWqglaKvynujbzNHAp0RG','7IiK73acCbA4OLy5v7PQDQ','5WJqymvSL6t4b30v6oYDri'];
+const art=['7d472bab857ed68c6a4f10a6','d5a3e3ea408a87be09d045d8','eebcc02f5f185a83a59916e2','c6473213ae7ab6e05a3997c4','388be455df351784f17fc140','7cb48c9d2f5b16351d83eef6'];let seen=false;
 const t=document.getElementById('track'),dots=document.getElementById('dots'),count=document.getElementById('count');
-ids.forEach((id,k)=>{const s=document.createElement('div');s.className='slide';s.innerHTML='<div class="frame"><iframe src="https://open.spotify.com/embed/track/'+id+'?theme=0" height="352" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="CØNTRA track '+(k+1)+'"></iframe></div>';t.appendChild(s);const d=document.createElement('span');d.className='dot';d.onclick=()=>go(k);dots.appendChild(d)});
+ids.forEach((id,k)=>{const s=document.createElement('div');s.className='slide';s.innerHTML='<div class="frame" data-art="'+art[k]+'"><iframe data-src="https://open.spotify.com/embed/track/'+id+'?theme=0" height="352" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="CØNTRA track '+(k+1)+'"></iframe></div>';t.appendChild(s);const d=document.createElement('span');d.className='dot';d.onclick=()=>go(k);dots.appendChild(d)});
 let i=0;const n=ids.length;
-let started=false;function go(k){const prev=i;i=(k+n)%n;if(started&&prev!==i){const f=t.children[prev].querySelector('iframe');const src=f.src;f.src='about:blank';setTimeout(()=>{f.src=src},50)}started=true;const m=innerWidth<700;[...t.children].forEach((s,j)=>{let o=j-i;if(o>n/2)o-=n;if(o<-n/2)o+=n;const a=Math.abs(o);s.classList.toggle('on',o===0);s.style.transform='translateX('+(o*(m?38:58))+'%) translateZ('+(-a*240)+'px) rotateY('+(-o*38)+'deg)';s.style.opacity=a>2?0:(1-a*.38);s.style.zIndex=10-a;s.style.filter=a?'blur('+(a*2)+'px) brightness('+(1-a*.3)+')':'none';s.querySelector('iframe').style.pointerEvents=o===0?'auto':'none';s.onclick=o===0?null:()=>go(j)});[...dots.children].forEach((d,j)=>d.classList.toggle('on',j===i));count.textContent=String(i+1).padStart(2,'0')+' / '+String(n).padStart(2,'0')}
+let started=false;function go(k){const prev=i;i=(k+n)%n;if(seen){if(started&&prev!==i)t.children[prev].querySelector('iframe').removeAttribute('src');const f=t.children[i].querySelector('iframe');if(!f.getAttribute('src'))f.src=f.dataset.src}started=true;const m=innerWidth<700;[...t.children].forEach((s,j)=>{let o=j-i;if(o>n/2)o-=n;if(o<-n/2)o+=n;const a=Math.abs(o);s.classList.toggle('on',o===0);s.style.transform='translateX('+(o*(m?38:58))+'%) translateZ('+(-a*240)+'px) rotateY('+(-o*38)+'deg)';s.style.opacity=a>2?0:(1-a*.38);s.style.zIndex=10-a;s.style.filter=a?'blur('+(a*2)+'px) brightness('+(1-a*.3)+')':'none';s.querySelector('iframe').style.pointerEvents=o===0?'auto':'none';s.onclick=o===0?null:()=>go(j)});[...dots.children].forEach((d,j)=>d.classList.toggle('on',j===i));count.textContent=String(i+1).padStart(2,'0')+' / '+String(n).padStart(2,'0')}
 document.getElementById('prev').onclick=()=>go(i-1);document.getElementById('next').onclick=()=>go(i+1);
 addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(i-1);if(e.key==='ArrowRight')go(i+1)});
 let sx=0;t.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});t.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)go(dx<0?i+1:i-1)});
 go(0);
+new IntersectionObserver((e,o)=>{if(!e.some(q=>q.isIntersecting))return;o.disconnect();seen=true;[...t.querySelectorAll('.frame')].forEach(f=>f.style.backgroundImage='url(https://i.scdn.co/image/ab67616d00001e02'+f.dataset.art+')');go(i)},{rootMargin:'400px 0px'}).observe(t);
+document.getElementById('yt').onclick=e=>{const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/99n8o4B7b8M?rel=0&modestbranding=1&playsinline=1&autoplay=1';f.title='CØNTRA – Music Video';f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';f.allowFullscreen=true;e.currentTarget.replaceWith(f)};
+new IntersectionObserver(e=>e.forEach(q=>q.target.classList.toggle('away',!q.isIntersecting))).observe(document.getElementById('nw'));
 const L=document.getElementById('light');addEventListener('mousemove',e=>{L.style.left=e.clientX+'px';L.style.top=e.clientY+'px'});
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches,root=document.documentElement;
 const c=document.getElementById('rain'),x=c.getContext('2d'),sky=document.getElementById('sky'),nw=document.getElementById('nw');let W,H,drops=[],bolts=[];
@@ -239,14 +252,13 @@ if(!still&&now>next){strike();next=now+(window.storm?5000+Math.random()*5000:900
 if(!still&&y<H){const q=y/innerHeight;nw.style.transform='translate3d('+(-mx*18).toFixed(1)+'px,'+(y*.38).toFixed(1)+'px,0) scale('+(1+q*.25).toFixed(3)+')';nw.style.opacity=Math.max(0,1-q*1.25).toFixed(3)}
 rose(dt);if(!still)requestAnimationFrame(loop)}
 /* rose: 56 frames, opens while scrolling */
-const NF=56,fr=[],bl=document.getElementById('bloom'),rc=document.getElementById('rose'),rx=rc.getContext('2d'),ph=[...document.querySelectorAll('.ph')];let pos=0,shown=-1;
-function loadRose(){if(fr.length)return;for(let k=0;k<NF;k++){const m=new Image();m.src='rose/'+String(k).padStart(2,'0')+'.webp';m.onload=()=>{shown=-1;if(still)rose(1)};fr.push(m)}}
+const ST=innerWidth<700?2:1,NF=56/ST,fr=[],bl=document.getElementById('bloom'),rc=document.getElementById('rose'),rx=rc.getContext('2d');let pos=0,shown=-1;
+function loadRose(){if(fr.length)return;for(let k=0;k<NF;k++){const m=new Image();m.src='rose/'+String(k*ST).padStart(2,'0')+'.webp';m.onload=()=>{shown=-1;if(still)rose(1)};fr.push(m)}}
 const ok=k=>{for(let d=0;d<NF;d++){for(const q of[k-d,k+d])if(fr[q]&&fr[q].complete&&fr[q].naturalWidth)return fr[q]}};
 function rose(dt){if(!fr.length)return;const b=bl.getBoundingClientRect(),span=b.height-innerHeight;if(!still&&(b.top>innerHeight||b.bottom<0))return;const q=still?1:Math.max(0,Math.min(1,-b.top/span));pos+=(q-pos)*(still?1:Math.min(1,.12*dt));
 const f=Math.min(1,pos/.86)*(NF-1);if(Math.abs(f-shown)>.02){shown=f;const k=Math.floor(f),A=ok(k),B=fr[k+1];if(A){rx.globalAlpha=1;rx.drawImage(A,0,0);if(B&&B.complete&&B.naturalWidth&&f>k){rx.globalAlpha=f-k;rx.drawImage(B,0,0)}}}
-rc.style.transform='scale('+(.82+.2*pos).toFixed(3)+')';
-ph.forEach((e,k)=>{const m=[.17,.49,.84][k],u=(pos-m)/(k===2?.2:.155),o=still?0:Math.max(0,1-Math.pow(k===2&&u>0?0:Math.abs(u),2.2));e.style.opacity=o.toFixed(3);e.style.transform='translateY('+(-u*34).toFixed(1)+'px) scale('+(1+Math.max(-.3,u*.08)).toFixed(3)+')'})}
-new IntersectionObserver((e,o)=>{if(e.some(q=>q.isIntersecting)){loadRose();o.disconnect()}},{rootMargin:'150% 0px'}).observe(bl);
+rc.style.transform='scale('+(.82+.2*pos).toFixed(3)+')';}
+const armRose=()=>new IntersectionObserver((e,o)=>{if(e.some(q=>q.isIntersecting)){loadRose();o.disconnect()}},{rootMargin:'150% 0px'}).observe(bl);if(document.readyState==='complete')armRose();else addEventListener('load',armRose);
 requestAnimationFrame(loop);
 /* song title, equalizer, cover tilt */
 (function(){const t=document.getElementById('song'),w=t.textContent.trim();let k=0;t.setAttribute('role','heading');t.setAttribute('aria-level','3');t.setAttribute('aria-label',w);t.innerHTML='';w.split(' ').forEach((a,n)=>{if(n)t.append(' ');const g=document.createElement('span');g.className='w';g.setAttribute('aria-hidden','true');[...a].forEach(l=>{const e=document.createElement('span');e.className='c';e.style.setProperty('--k',k++);e.textContent=l;g.append(e)});t.append(g)});

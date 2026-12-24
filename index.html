@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>CØNTRA – Russian Rap Artist from Linz, Austria | Official Website</title>
 <meta name="description" content="CØNTRA (Contra) is an artist of Azerbaijani-Georgian heritage based in Linz, Austria. He writes and performs rap in Russian, blending classic boom bap with a raw underground atmosphere.">
@@ -21,7 +21,8 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;background:#000;overscroll-behavior:none;-webkit-text-size-adjust:100%;touch-action:manipulation}
-*{touch-action:manipulation}
+*{touch-action:pan-y}
+.viewport,.viewport *{touch-action:pan-y}
 body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent;background:#000;color:#d9d9d9;font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.8;overflow-x:hidden}
 #rain{position:fixed;top:0;left:0;width:100%;height:100lvh;z-index:0;pointer-events:none}
 .fog{position:fixed;inset:0;overflow:hidden;z-index:0;pointer-events:none;opacity:.5}
@@ -134,5 +135,6 @@ size();addEventListener('resize',()=>{size();go(i)});
 (function loop(){x.clearRect(0,0,W,H);for(const d of drops){x.strokeStyle='rgba(255,255,255,'+d.o+')';x.lineWidth=1;x.beginPath();x.moveTo(d.x,d.y);x.lineTo(d.x-1,d.y+d.l);x.stroke();d.y+=d.s;if(d.y>H){d.y=-d.l;d.x=Math.random()*W}}requestAnimationFrame(loop)})();
 const io=new IntersectionObserver(e=>e.forEach(el=>{if(el.isIntersecting)el.target.classList.add('on')}),{threshold:.15});document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 </script>
+<script>['gesturestart','gesturechange','gestureend'].forEach(ev=>document.addEventListener(ev,e=>e.preventDefault(),{passive:false}));document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});let lt=0;document.addEventListener('touchend',e=>{const n=Date.now();if(n-lt<300&&!e.target.closest('a,button,iframe'))e.preventDefault();lt=n},{passive:false});</script>
 </body>
 </html>

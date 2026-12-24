@@ -24,12 +24,12 @@ html{scroll-behavior:smooth;background:#000;overscroll-behavior:none;-webkit-tex
 *{touch-action:manipulation}
 body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent;background:#000;color:#d9d9d9;font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.8;overflow-x:hidden}
 #rain{position:fixed;top:0;left:0;width:100%;height:100lvh;z-index:0;pointer-events:none}
-.fog{position:fixed;inset:-20%;z-index:0;pointer-events:none;opacity:.5}
+.fog{position:fixed;inset:0;overflow:hidden;z-index:0;pointer-events:none;opacity:.5}
 .fog:before,.fog:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 40% 25% at 30% 60%,rgba(255,255,255,.07),transparent 70%),radial-gradient(ellipse 35% 20% at 75% 40%,rgba(255,255,255,.05),transparent 70%);filter:blur(30px);animation:fog 40s linear infinite}
 .fog:after{animation-duration:60s;animation-direction:reverse;opacity:.7}
 @keyframes fog{0%{transform:translateX(-10%)}50%{transform:translateX(10%)}100%{transform:translateX(-10%)}}
 #light{position:fixed;width:500px;height:500px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,rgba(255,255,255,.06),transparent 60%);transform:translate(-50%,-50%);left:50%;top:40%;transition:left .25s ease-out,top .25s ease-out}
-.grain{position:fixed;inset:-50%;z-index:2;pointer-events:none;opacity:.09;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1s steps(6) infinite}
+.grain{position:fixed;top:-50%;left:-50%;width:200%;height:200%;z-index:2;pointer-events:none;opacity:.09;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1s steps(6) infinite}
 @keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-5%,3%)}40%{transform:translate(4%,-4%)}60%{transform:translate(-3%,5%)}80%{transform:translate(5%,2%)}100%{transform:translate(0,0)}}
 .vignette{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at center,transparent 35%,rgba(0,0,0,.85) 100%)}
 main{position:relative;z-index:3}
@@ -76,6 +76,10 @@ h2{font-family:'Mrs Saint Delafield',cursive;font-weight:400;font-size:clamp(3.5
 .dot.on{background:#f2f2f2;width:42px}
 footer{position:relative;z-index:3;text-align:center;padding:12rem 1rem calc(3.5rem + env(safe-area-inset-bottom));color:#8c8c8c;font-style:italic;font-size:1rem;letter-spacing:.3em;background:linear-gradient(180deg,rgba(0,0,0,0) 0%,#0b0b0b 40%,#161616 75%,#1e1e1e 100%)}
 @media (hover:none){#light{display:none}.grain{animation:none}.fog:before,.fog:after{filter:blur(20px)}}
+html,body{overflow-x:hidden;max-width:100%;width:100%}
+main,footer{overflow-x:clip;max-width:100vw}
+.viewport{overflow-x:clip;overflow-y:visible;overflow-clip-margin:0}
+@supports not (overflow:clip){main,.viewport{overflow-x:hidden}}
 </style>
 </head>
 <body ondblclick="">
@@ -83,7 +87,7 @@ footer{position:relative;z-index:3;text-align:center;padding:12rem 1rem calc(3.5
 <div class="fog"></div>
 <div id="light"></div>
 <div class="vignette"></div>
-<div class="grain"></div>
+<div style="position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:2"><div class="grain"></div></div>
 <main>
 <header class="hero">
 <h1>CØNTRA</h1>

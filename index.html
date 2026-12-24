@@ -17,7 +17,8 @@
 </script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;background:#000;overscroll-behavior:none;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;background:#000;overscroll-behavior:none;-webkit-text-size-adjust:100%;touch-action:manipulation}
+*{touch-action:manipulation}
 body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent;background:#000;color:#d9d9d9;font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.8;overflow-x:hidden}
 #rain{position:fixed;top:0;left:0;width:100%;height:100lvh;z-index:0;pointer-events:none}
 .fog{position:fixed;inset:-20%;z-index:0;pointer-events:none;opacity:.5}
@@ -74,7 +75,7 @@ footer{position:relative;z-index:3;text-align:center;padding:12rem 1rem calc(3.5
 @media (hover:none){#light{display:none}.grain{animation:none}.fog:before,.fog:after{filter:blur(20px)}}
 </style>
 </head>
-<body>
+<body ondblclick="">
 <canvas id="rain"></canvas>
 <div class="fog"></div>
 <div id="light"></div>

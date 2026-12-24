@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Mrs+Saint+Delafield&family=Cormorant+Garamond:ital,wght@0,300;1,300;1,400&display=swap" rel="stylesheet">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"MusicGroup","name":"CØNTRA","alternateName":"Contra","genre":["Russian rap","Boom bap","Hip hop"],"image":"https://i.scdn.co/image/ab6761610000e5ebc9a2183863b8e8def49b7a0a","description":"CØNTRA is an artist of Azerbaijani-Georgian heritage based in Linz, Austria. He writes and performs rap in Russian, blending classic boom bap with a raw underground atmosphere.","location":{"@type":"Place","name":"Linz, Austria"},"sameAs":["https://open.spotify.com/artist/1gAFrrRgn7f2JCgN8zelrH","https://soundcloud.com/contra-197227293","https://www.instagram.com/prod.contra/"]}
+{"@context":"https://schema.org","@type":"MusicGroup","name":"CØNTRA","alternateName":"Contra","genre":["Russian rap","Boom bap","Hip hop"],"image":"https://i.scdn.co/image/ab6761610000e5ebc9a2183863b8e8def49b7a0a","description":"CØNTRA is an artist of Azerbaijani-Georgian heritage based in Linz, Austria. He writes and performs rap in Russian, blending classic boom bap with a raw underground atmosphere.","location":{"@type":"Place","name":"Linz, Austria"},"sameAs":["https://open.spotify.com/artist/1gAFrrRgn7f2JCgN8zelrH","https://soundcloud.com/contra-197227293","https://www.instagram.com/prod.contra/","https://www.youtube.com/channel/UCfhKjAvjvYZ7HV1qXgtQ-9g"]}
 </script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -41,7 +41,7 @@ h1{font-family:'Mrs Saint Delafield',cursive;font-weight:400;font-size:clamp(6re
 @keyframes sway{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 .links{margin-top:3.2rem;display:flex;gap:1.2rem;flex-wrap:wrap;justify-content:center}
 .mag{opacity:0;animation:rise .8s ease forwards}
-.mag:nth-child(1){animation-delay:.7s}.mag:nth-child(2){animation-delay:.85s}.mag:nth-child(3){animation-delay:1s}
+.mag:nth-child(1){animation-delay:.7s}.mag:nth-child(2){animation-delay:.85s}.mag:nth-child(3){animation-delay:1s}.mag:nth-child(4){animation-delay:1.15s}
 @keyframes rise{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}
 .btn{position:relative;display:inline-flex;align-items:center;gap:.7rem;padding:.85rem 1.7rem .85rem 1.3rem;color:#ececec;text-decoration:none;font-style:italic;letter-spacing:.18em;text-transform:lowercase;font-size:1.1rem;border-radius:999px;background:linear-gradient(135deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 8px 30px rgba(0,0,0,.6);overflow:hidden;transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .25s,border-color .25s,background .25s,color .2s}
 .btn svg{width:18px;height:18px;fill:currentColor;flex:none;transition:transform .25s}
@@ -81,6 +81,9 @@ html,body{overflow-x:hidden;max-width:100%;width:100%}
 main,footer{overflow-x:clip;max-width:100vw}
 .viewport{overflow-x:clip;overflow-y:visible;overflow-clip-margin:0}
 @supports not (overflow:clip){main,.viewport{overflow-x:hidden}}
+.video{position:relative;aspect-ratio:16/9;border:1px solid rgba(255,255,255,.12);box-shadow:0 30px 80px rgba(0,0,0,.8),0 0 60px rgba(255,255,255,.04);overflow:hidden;transition:transform .6s,box-shadow .6s}
+.video:hover{transform:translateY(-4px);box-shadow:0 30px 80px rgba(0,0,0,.8),0 0 80px rgba(255,255,255,.08)}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 </style>
 </head>
 <body ondblclick="">
@@ -96,6 +99,7 @@ main,footer{overflow-x:clip;max-width:100vw}
 <span class="mag"><a class="btn" href="https://open.spotify.com/artist/1gAFrrRgn7f2JCgN8zelrH" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zm5.5 17.3a.75.75 0 0 1-1 .25c-2.8-1.7-6.4-2.1-10.6-1.2a.75.75 0 1 1-.3-1.5c4.6-1 8.6-.6 11.7 1.3.4.2.5.7.2 1.1zm1.5-3.2a.94.94 0 0 1-1.3.3c-3.2-2-8.1-2.5-11.9-1.4a.94.94 0 1 1-.5-1.8c4.3-1.3 9.7-.7 13.4 1.6.4.3.6.9.3 1.3zm.1-3.4C15.3 8.5 8.9 8.3 5.2 9.4a1.1 1.1 0 1 1-.7-2.1c4.3-1.3 11.3-1 15.7 1.6a1.1 1.1 0 0 1-1.1 1.8z"/></svg>spotify</a></span>
 <span class="mag"><a class="btn" href="https://soundcloud.com/contra-197227293" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M2 14.5v3h1v-3H2zm2-1.5v4.5h1V13H4zm2-1v5.5h1V12H6zm2-1.5v7h1v-7H8zm2-1v8h1v-8h-1zm2-.5v8.5h8a3.5 3.5 0 0 0 0-7c-.4 0-.8.1-1.2.2A5.5 5.5 0 0 0 12 9z"/></svg>soundcloud</a></span>
 <span class="mag"><a class="btn" href="https://www.instagram.com/prod.contra/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM12 2c-2.7 0-3 0-4.1.1C4.3 2.3 2.3 4.3 2.1 7.9 2 9 2 9.3 2 12s0 3 .1 4.1c.2 3.6 2.2 5.6 5.8 5.8 1.1.1 1.4.1 4.1.1s3 0 4.1-.1c3.6-.2 5.6-2.2 5.8-5.8.1-1.1.1-1.4.1-4.1s0-3-.1-4.1c-.2-3.6-2.2-5.6-5.8-5.8C15 2 14.7 2 12 2zm0 1.8c2.7 0 3 0 4 .1 2.7.1 4 1.4 4.1 4.1.1 1 .1 1.3.1 4s0 3-.1 4c-.1 2.7-1.4 4-4.1 4.1-1 .1-1.3.1-4 .1s-3 0-4-.1c-2.7-.1-4-1.4-4.1-4.1-.1-1-.1-1.3-.1-4s0-3 .1-4C4 5.3 5.3 4 8 3.9c1-.1 1.3-.1 4-.1z"/></svg>instagram</a></span>
+<span class="mag"><a class="btn" href="https://www.youtube.com/channel/UCfhKjAvjvYZ7HV1qXgtQ-9g" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>youtube</a></span>
 </nav>
 <div class="scroll"></div>
 </header>
@@ -103,6 +107,10 @@ main,footer{overflow-x:clip;max-width:100vw}
 <h2>About</h2>
 <p class="split">CØNTRA is an artist of Azerbaijani-Georgian heritage based in Linz, Austria. He writes and performs rap in Russian, blending classic boom bap with a raw underground atmosphere.</p>
 <p class="split">His music centers on love in all its forms: closeness, loss, and everything left unsaid. A restrained delivery, dense lyrics and a late-night mood make his tracks honest and distinctive.</p>
+</section>
+<section class="reveal">
+<h2>Video</h2>
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/99n8o4B7b8M?rel=0&modestbranding=1&playsinline=1" title="CØNTRA – Music Video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
 </section>
 <section class="reveal">
 <h2>Music</h2>

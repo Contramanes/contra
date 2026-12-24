@@ -2,8 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CØNTRA – Russian Rap Artist from Linz, Austria | Official Website</title>
 <meta name="description" content="CØNTRA (Contra) is an artist of Azerbaijani-Georgian heritage based in Linz, Austria. He writes and performs rap in Russian, blending classic boom bap with a raw underground atmosphere.">
 <meta property="og:title" content="CØNTRA – Official Website">
@@ -17,9 +16,9 @@
 </script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;background:#000;overscroll-behavior:none;-webkit-text-size-adjust:100%}
-body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent;background:#000;color:#d9d9d9;font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.8;overflow-x:hidden}
-#rain{position:fixed;top:0;left:0;width:100%;height:100lvh;z-index:0;pointer-events:none}
+html{scroll-behavior:smooth;background:#000}
+body{background:#000;color:#d9d9d9;font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.8;overflow-x:hidden}
+#rain{position:fixed;inset:0;z-index:0;pointer-events:none}
 .fog{position:fixed;inset:-20%;z-index:0;pointer-events:none;opacity:.5}
 .fog:before,.fog:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 40% 25% at 30% 60%,rgba(255,255,255,.07),transparent 70%),radial-gradient(ellipse 35% 20% at 75% 40%,rgba(255,255,255,.05),transparent 70%);filter:blur(30px);animation:fog 40s linear infinite}
 .fog:after{animation-duration:60s;animation-direction:reverse;opacity:.7}
@@ -29,7 +28,7 @@ body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent;background
 @keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-5%,3%)}40%{transform:translate(4%,-4%)}60%{transform:translate(-3%,5%)}80%{transform:translate(5%,2%)}100%{transform:translate(0,0)}}
 .vignette{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at center,transparent 35%,rgba(0,0,0,.85) 100%)}
 main{position:relative;z-index:3}
-.hero{height:100vh;height:100svh;min-height:-webkit-fill-available;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem}
+.hero{height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem}
 h1{font-family:'Mrs Saint Delafield',cursive;font-weight:400;font-size:clamp(6rem,24vw,16rem);color:#ededed;line-height:1.1;opacity:0;animation:fadein 4s ease forwards,flicker 8s 4s infinite,sway 9s ease-in-out infinite;text-shadow:0 0 25px rgba(255,255,255,.15)}
 @keyframes fadein{to{opacity:1}}
 @keyframes flicker{0%,90%,100%{filter:none}91%{filter:blur(1.5px) brightness(.5)}92%{filter:none}95%{filter:blur(.7px) brightness(.75)}96%{filter:none}}
@@ -54,10 +53,12 @@ h2{font-family:'Mrs Saint Delafield',cursive;font-weight:400;font-size:clamp(3.5
 .about.on .line{opacity:1;filter:none}
 .reveal{opacity:0;transform:translateY(40px);transition:opacity 1.6s ease,transform 1.6s ease}
 .reveal.on{opacity:1;transform:none}
-.viewport{overflow:hidden}
-.track{display:flex;transition:transform .9s cubic-bezier(.7,0,.3,1)}
-.slide{min-width:100%;padding:0 .3rem;opacity:.25;transform:scale(.94);transition:opacity .9s,transform .9s}
-.slide.on{opacity:1;transform:none}
+.viewport{position:relative;height:400px;perspective:1400px}
+.track{position:relative;height:100%;transform-style:preserve-3d}
+.slide{position:absolute;top:0;left:50%;width:min(540px,80vw);margin-left:calc(min(540px,80vw) / -2);transition:transform 1s cubic-bezier(.7,0,.3,1),opacity 1s,filter 1s;will-change:transform}
+.slide:after{content:"";position:absolute;left:5%;right:5%;bottom:-30px;height:30px;background:radial-gradient(ellipse at center,rgba(255,255,255,.12),transparent 70%);filter:blur(8px);opacity:0;transition:opacity 1s}
+.slide.on:after{opacity:1}
+.slide:not(.on){cursor:pointer}
 .frame{border:1px solid rgba(255,255,255,.12);filter:grayscale(1) contrast(1.1);transition:transform .6s,box-shadow .6s}
 .frame:hover{transform:translateY(-6px);box-shadow:0 20px 60px rgba(255,255,255,.07)}
 .frame iframe{display:block;border:0;width:100%}
@@ -68,8 +69,8 @@ h2{font-family:'Mrs Saint Delafield',cursive;font-weight:400;font-size:clamp(3.5
 .dots{display:flex;gap:.5rem;justify-content:center;margin-top:1.5rem}
 .dot{width:22px;height:1px;background:#444;transition:.4s;cursor:pointer}
 .dot.on{background:#f2f2f2;width:42px}
-footer{position:relative;z-index:3;text-align:center;padding:12rem 1rem calc(3.5rem + env(safe-area-inset-bottom));color:#8c8c8c;font-style:italic;font-size:1rem;letter-spacing:.3em;background:linear-gradient(180deg,rgba(0,0,0,0) 0%,#0b0b0b 40%,#161616 75%,#1e1e1e 100%)}
-@media (hover:none){#light{display:none}.grain{animation:none}.fog:before,.fog:after{filter:blur(20px)}}
+footer{position:relative;z-index:3;text-align:center;padding:12rem 1rem 3.5rem;color:#8c8c8c;font-style:italic;font-size:1rem;letter-spacing:.3em;background:linear-gradient(180deg,rgba(0,0,0,0) 0%,#0b0b0b 40%,#161616 75%,#1e1e1e 100%)}
+@media (hover:none){#light{display:none}}
 </style>
 </head>
 <body>
@@ -112,15 +113,15 @@ const ids=['5BhBAhXuJlvp7rlKj6f3eq','1A54NzMWiTfamQg0p3hmEy','6wfz71cvDFGBVQrcKr
 const t=document.getElementById('track'),dots=document.getElementById('dots'),count=document.getElementById('count');
 ids.forEach((id,k)=>{const s=document.createElement('div');s.className='slide';s.innerHTML='<div class="frame"><iframe src="https://open.spotify.com/embed/track/'+id+'?theme=0" height="352" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="CØNTRA track '+(k+1)+'"></iframe></div>';t.appendChild(s);const d=document.createElement('span');d.className='dot';d.onclick=()=>go(k);dots.appendChild(d)});
 let i=0;const n=ids.length;
-function go(k){i=(k+n)%n;t.style.transform='translateX(-'+i*100+'%)';[...t.children].forEach((s,j)=>s.classList.toggle('on',j===i));[...dots.children].forEach((d,j)=>d.classList.toggle('on',j===i));count.textContent=String(i+1).padStart(2,'0')+' / '+String(n).padStart(2,'0')}
+function go(k){i=(k+n)%n;const m=innerWidth<700;[...t.children].forEach((s,j)=>{let o=j-i;if(o>n/2)o-=n;if(o<-n/2)o+=n;const a=Math.abs(o);s.classList.toggle('on',o===0);s.style.transform='translateX('+(o*(m?38:58))+'%) translateZ('+(-a*240)+'px) rotateY('+(-o*38)+'deg)';s.style.opacity=a>2?0:(1-a*.38);s.style.zIndex=10-a;s.style.filter=a?'blur('+(a*2)+'px) brightness('+(1-a*.3)+')':'none';s.querySelector('iframe').style.pointerEvents=o===0?'auto':'none';s.onclick=o===0?null:()=>go(j)});[...dots.children].forEach((d,j)=>d.classList.toggle('on',j===i));count.textContent=String(i+1).padStart(2,'0')+' / '+String(n).padStart(2,'0')}
 document.getElementById('prev').onclick=()=>go(i-1);document.getElementById('next').onclick=()=>go(i+1);
 addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(i-1);if(e.key==='ArrowRight')go(i+1)});
 let sx=0;t.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});t.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)go(dx<0?i+1:i-1)});
 go(0);
 const L=document.getElementById('light');addEventListener('mousemove',e=>{L.style.left=e.clientX+'px';L.style.top=e.clientY+'px'});
 const c=document.getElementById('rain'),x=c.getContext('2d');let W,H,drops=[];
-let lastW=0;function size(){if(innerWidth===lastW&&drops.length)return;lastW=innerWidth;W=c.width=innerWidth;H=c.height=Math.max(innerHeight,screen.height);drops=Array.from({length:Math.floor(W/(W<700?10:6))},()=>({x:Math.random()*W,y:Math.random()*H,l:10+Math.random()*25,s:4+Math.random()*8,o:.05+Math.random()*.2}))}
-size();addEventListener('resize',size);
+function size(){W=c.width=innerWidth;H=c.height=innerHeight;drops=Array.from({length:Math.floor(W/6)},()=>({x:Math.random()*W,y:Math.random()*H,l:10+Math.random()*25,s:4+Math.random()*8,o:.05+Math.random()*.2}))}
+size();addEventListener('resize',()=>{size();go(i)});
 (function loop(){x.clearRect(0,0,W,H);for(const d of drops){x.strokeStyle='rgba(255,255,255,'+d.o+')';x.lineWidth=1;x.beginPath();x.moveTo(d.x,d.y);x.lineTo(d.x-1,d.y+d.l);x.stroke();d.y+=d.s;if(d.y>H){d.y=-d.l;d.x=Math.random()*W}}requestAnimationFrame(loop)})();
 const io=new IntersectionObserver(e=>e.forEach(el=>{if(el.isIntersecting)el.target.classList.add('on')}),{threshold:.15});document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 </script>

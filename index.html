@@ -16,7 +16,7 @@
 </script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;background:#000}
 body{background:#000;color:#d9d9d9;font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.8;overflow-x:hidden}
 #rain{position:fixed;inset:0;z-index:0;pointer-events:none}
 .grain{position:fixed;inset:-50%;z-index:2;pointer-events:none;opacity:.09;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1s steps(6) infinite}
@@ -54,7 +54,7 @@ h2{font-family:'Mrs Saint Delafield',cursive;font-weight:400;font-size:clamp(3.5
 .dots{display:flex;gap:.5rem;justify-content:center;margin-top:1.5rem}
 .dot{width:22px;height:1px;background:#444;transition:.4s;cursor:pointer}
 .dot.on{background:#f2f2f2;width:42px}
-footer{position:relative;z-index:3;text-align:center;padding:4rem 1rem;color:#555;font-style:italic;font-size:1rem;letter-spacing:.3em}
+footer{position:relative;z-index:3;text-align:center;padding:12rem 1rem 3.5rem;color:#8a95b8;font-style:italic;font-size:1rem;letter-spacing:.3em;background:linear-gradient(180deg,rgba(0,0,0,0) 0%,#040814 40%,#0a1433 75%,#0d1a42 100%)}
 </style>
 </head>
 <body>
